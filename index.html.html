@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meridian South Trade — Precision Trade & Strategic Sourcing</title>
+<meta name="description" content="Meridian South Trade is an export matchmaking company bridging local enterprises with global markets through precision trade and strategic sourcing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #F5F4F0;
+    --bg-alt:    #EDECEA;
+    --blue:      #1A2F4E;
+    --blue-mid:  #253d63;
+    --grey:      #6B7280;
+    --grey-lt:   #C8CAD0;
+    --gold:      #B8975A;
+    --gold-lt:   #d4b47a;
+    --white:     #FFFFFF;
+    --charcoal:  #1C1C1C;
+    --text:      #2a2a2a;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  h1,h2,h3,h4,h5 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+  .section { padding: 100px 0; }
+  .section-alt { background: var(--bg-alt); }
+
+  .label {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 34px;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.28s ease;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--blue);
+    color: var(--white);
+    border: 1px solid var(--blue);
+  }
+  .btn-primary:hover { background: var(--blue-mid); border-color: var(--blue-mid); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+  }
+  .btn-outline:hover { background: var(--blue); color: var(--white); }
+
+  .rule { width: 60px; height: 1px; background: var(--grey-lt); margin: 1.2rem 0 2rem; }
+  .rule-gold { background: var(--gold); }
+  .rule-center { margin-left: auto; margin-right: auto; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(245,244,240,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--grey-lt);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 70px;
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+  }
+
+  .nav-logo span {
+    color: var(--gold);
+    font-weight: 300;
+  }
+
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey);
+    text-decoration: none;
+    transition: color 0.2s;
+    position: relative;
+    padding-bottom: 3px;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 1px;
+    background: var(--gold);
+    transition: width 0.25s ease;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-links a.active { color: var(--blue); }
+  .nav-links a.active::after { width: 100%; }
+
+  .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .nav-toggle span { display: block; width: 24px; height: 1px; background: var(--blue); transition: all 0.3s; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: calc(100vh - 70px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 80px 2rem;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--bg);
+    overflow: hidden;
+  }
+
+  .hero-bg svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.07;
+  }
+
+  .hero-content { position: relative; z-index: 1; max-width: 780px; }
+
+  .hero-eyebrow {
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-size: clamp(38px, 6vw, 72px);
+    font-weight: 300;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.6rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.4s forwards;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(16px, 2.2vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 0.06em;
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.55s forwards;
+  }
+
+  .hero-rule {
+    width: 80px; height: 1px;
+    background: var(--grey-lt);
+    margin: 0 auto 2.2rem;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.65s forwards;
+  }
+
+  .hero p {
+    font-size: 15px;
+    font-weight: 300;
+    color: var(--grey);
+    max-width: 620px;
+    margin: 0 auto 3rem;
+    line-height: 1.85;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.75s forwards;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1.2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s 0.9s forwards;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── ABOUT TEASER ─── */
+  .about-teaser {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .about-teaser-visual {
+    position: relative;
+    height: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .about-teaser-visual svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .about-text h2 {
+    font-size: clamp(28px, 3.5vw, 42px);
+    color: var(--blue);
+    margin-bottom: 1.8rem;
+    font-weight: 400;
+  }
+
+  .about-text p {
+    font-size: 15px;
+    color: var(--grey);
+    margin-bottom: 1.2rem;
+    line-height: 1.85;
+  }
+
+  .text-link {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    text-decoration: none;
+    border-bottom: 1px solid var(--gold);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .text-link:hover { color: var(--gold); }
+
+  /* ─── CATALOGUE ─── */
+  .catalogue-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .media-card {
+    background: var(--white);
+    border: 1px solid var(--grey-lt);
+    transition: border-color 0.25s;
+    overflow: hidden;
+  }
+  .media-card:hover { border-color: var(--blue); }
+
+  .media-placeholder {
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: var(--bg-alt);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--grey-lt);
+  }
+
+  .media-placeholder svg { color: var(--grey-lt); }
+
+  .media-placeholder span {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--grey-lt);
+  }
+
+  .media-info { padding: 18px 20px 20px; }
+
+  .media-info h4 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--blue);
+    margin-bottom: 5px;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .media-info p { font-size: 12px; color: var(--grey); }
+
+  .media-tag {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--grey-lt);
+    padding: 3px 10px;
+  }
+
+  .catalogue-note {
+    text-align: center;
+    margin-top: 3rem;
+    font-style: italic;
+    font-size: 14px;
+    color: var(--grey);
+  }
+
+  /* ─── FOUNDER'S NOTE ─── */
+  .founders-note {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .founder-photo-block { text-align: center; }
+
+  .founder-photo {
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    border: 2px solid var(--blue);
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.2rem;
+    gap: 10px;
+  }
+
+  .founder-photo svg { color: var(--grey-lt); }
+  .founder-photo span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--grey-lt); }
+
+  .founder-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  .founder-title { font-size: 12px; color: var(--grey); letter-spacing: 0.05em; }
+
+  .founders-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.5vw, 27px);
+    font-style: italic;
+    font-weight: 400;
+    color: var(--blue);
+    line-height: 1.5;
+    border-left: 3px solid var(--gold);
+    padding-left: 24px;
+    margin-bottom: 2rem;
+  }
+
+  .founders-body p { font-size: 15px; color: var(--grey); margin-bottom: 1.2rem; line-height: 1.85; }
+
+  .signature {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: var(--blue);
+    margin-top: 1.5rem;
+  }
+
+  /* ─── PAGE HERO BANNER ─── */
+  .page-hero {
+    background: var(--blue);
+    padding: 80px 2rem;
+    text-align: center;
+  }
+
+  .page-hero-breadcrumb {
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--grey-lt);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .page-hero-breadcrumb span { color: var(--gold); }
+
+  .page-hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 300;
+    letter-spacing: 0.06em;
+    color: var(--white);
+    margin-bottom: 1rem;
+  }
+
+  .page-hero p {
+    font-size: 15px;
+    font-style: italic;
+    color: var(--grey-lt);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* ─── ABOUT PAGE ─── */
+  .mission-vision {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 3rem;
+  }
+
+  .mv-card {
+    background: var(--white);
+    border: 1px solid var(--grey-lt);
+    padding: 36px 32px;
+    transition: border-color 0.25s;
+  }
+  .mv-card:hover { border-color: var(--gold); }
+
+  .mv-card h3 {
+    font-size: 22px;
+    color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+
+  .mv-card p { font-size: 15px; color: var(--grey); line-height: 1.8; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 3rem;
+  }
+
+  .service-tile {
+    background: var(--white);
+    border: 1px solid var(--grey-lt);
+    padding: 36px 28px;
+    transition: border-color 0.28s;
+  }
+  .service-tile:hover { border-color: var(--gold); }
+
+  .service-icon {
+    width: 44px; height: 44px;
+    margin-bottom: 1.4rem;
+    color: var(--blue);
+  }
+
+  .service-tile h3 { font-size: 20px; color: var(--blue); margin-bottom: 0.8rem; }
+  .service-tile p { font-size: 14px; color: var(--grey); line-height: 1.8; }
+
+  .values-row {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .value-tag {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--blue);
+    padding: 10px 26px;
+    transition: all 0.25s;
+  }
+  .value-tag:hover { background: var(--blue); color: var(--white); }
+
+  /* ─── BLOG ─── */
+  .blog-layout {
+    display: grid;
+    grid-template-columns: 1fr 320px;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .blog-post-card {
+    padding: 36px 0;
+    border-bottom: 1px solid var(--grey-lt);
+  }
+  .blog-post-card:first-child { padding-top: 0; }
+
+  .post-date {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .blog-post-card h2 {
+    font-size: clamp(22px, 2.8vw, 30px);
+    color: var(--blue);
+    margin-bottom: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    transition: color 0.2s;
+    line-height: 1.3;
+  }
+  .blog-post-card h2:hover { color: var(--gold); }
+
+  .blog-post-card p { font-size: 15px; color: var(--grey); line-height: 1.85; margin-bottom: 1.2rem; }
+
+  .post-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.2rem; }
+
+  .post-tag {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    border: 1px solid var(--grey-lt);
+    padding: 4px 12px;
+  }
+
+  /* Blog sidebar */
+  .blog-sidebar { position: sticky; top: 90px; }
+
+  .sidebar-card {
+    background: var(--white);
+    border: 1px solid var(--grey-lt);
+    padding: 28px 24px;
+    margin-bottom: 24px;
+  }
+
+  .sidebar-card h4 {
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 1.2rem;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--grey-lt);
+  }
+
+  .sidebar-author-photo {
+    width: 64px; height: 64px;
+    border: 2px solid var(--blue);
+    background: var(--bg-alt);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    flex-shrink: 0;
+  }
+
+  .sidebar-author { display: flex; gap: 14px; align-items: flex-start; }
+  .sidebar-author-info h5 { font-size: 15px; color: var(--blue); margin-bottom: 3px; }
+  .sidebar-author-info p { font-size: 12px; color: var(--grey); line-height: 1.6; }
+
+  .topic-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .topic-tag {
+    font-size: 11px;
+    color: var(--grey);
+    border: 1px solid var(--grey-lt);
+    padding: 5px 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .topic-tag:hover { border-color: var(--blue); color: var(--blue); }
+
+  .subscribe-input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--grey-lt);
+    background: var(--bg);
+    font-family: 'Jost', sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    margin-bottom: 10px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .subscribe-input:focus { border-color: var(--blue); }
+  .subscribe-input::placeholder { color: var(--grey-lt); }
+
+  /* ─── CAREERS ─── */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-top: 3rem;
+  }
+
+  .why-card {
+    background: var(--white);
+    border: 1px solid var(--grey-lt);
+    padding: 32px 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .why-icon {
+    width: 40px; height: 40px;
+    flex-shrink: 0;
+    color: var(--blue);
+    margin-top: 3px;
+  }
+
+  .why-card h3 { font-size: 20px; color: var(--blue); margin-bottom: 0.5rem; }
+  .why-card p { font-size: 14px; color: var(--grey); line-height: 1.8; }
+
+  .open-application {
+    background: var(--bg-alt);
+    border: 1px solid var(--grey-lt);
+    padding: 60px;
+    text-align: center;
+    margin-top: 3rem;
+  }
+
+  .open-application h3 { font-size: 30px; color: var(--blue); margin-bottom: 1rem; }
+  .open-application p { font-size: 15px; color: var(--grey); max-width: 580px; margin: 0 auto 2rem; }
+  .open-application small { display: block; margin-top: 1rem; font-size: 13px; color: var(--grey); }
+
+  /* ─── CONTACT ─── */
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 60px;
+    align-items: start;
+  }
+
+  .contact-detail {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-bottom: 2rem;
+  }
+
+  .contact-detail-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--grey-lt);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--blue);
+  }
+
+  .contact-detail h4 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 4px;
+  }
+
+  .contact-detail p { font-size: 15px; color: var(--blue); }
+
+  .social-links { display: flex; gap: 12px; margin-top: 2rem; }
+
+  .social-link {
+    width: 38px; height: 38px;
+    border: 1px solid var(--grey-lt);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--grey);
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .social-link:hover { border-color: var(--blue); color: var(--blue); }
+
+  .contact-form { background: var(--white); border: 1px solid var(--grey-lt); padding: 40px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-group { margin-bottom: 18px; }
+
+  .form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    margin-bottom: 7px;
+  }
+
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid var(--grey-lt);
+    background: var(--bg);
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+    resize: vertical;
+    appearance: none;
+  }
+
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--blue); }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--grey-lt); }
+
+  .map-placeholder {
+    background: var(--bg-alt);
+    border: 1px solid var(--grey-lt);
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 4rem;
+  }
+
+  .map-placeholder p { font-size: 13px; color: var(--grey); letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    padding: 72px 0 32px;
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 3rem;
+  }
+
+  .footer-brand h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 500;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 6px;
+  }
+
+  .footer-brand .footer-tagline {
+    font-size: 12px;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    font-style: italic;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .footer-brand p { font-size: 13px; color: #888; line-height: 1.7; }
+
+  .footer-col h4 {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 1.2rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.7rem; }
+  .footer-links a {
+    font-size: 13px;
+    color: #777;
+    text-decoration: none;
+    transition: color 0.2s;
+    cursor: pointer;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-contact-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 12px; }
+  .footer-contact-item svg { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+  .footer-contact-item p { font-size: 13px; color: #777; line-height: 1.5; }
+
+  .footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom p { font-size: 12px; color: #555; }
+  .footer-bottom a { color: #666; text-decoration: none; }
+
+  /* ─── SECTION HEADINGS ─── */
+  .section-header { margin-bottom: 3.5rem; }
+  .section-header.center { text-align: center; }
+  .section-header.center .rule { margin-left: auto; margin-right: auto; }
+  .section-header h2 { font-size: clamp(28px, 4vw, 44px); color: var(--blue); font-weight: 400; }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .nav-toggle { display: flex; }
+
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 70px; left: 0; right: 0;
+      background: rgba(245,244,240,0.98);
+      border-bottom: 1px solid var(--grey-lt);
+      padding: 1.5rem 2rem;
+      gap: 1.4rem;
+    }
+
+    .about-teaser,
+    .founders-note,
+    .mission-vision,
+    .contact-layout,
+    .blog-layout,
+    .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+
+    .about-teaser-visual { height: 260px; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .catalogue-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .open-application { padding: 40px 24px; }
+    .blog-sidebar { position: static; }
+    .footer-grid { gap: 32px; }
+  }
+
+  @media (max-width: 600px) {
+    .section { padding: 64px 0; }
+    .services-grid { grid-template-columns: 1fr; }
+    .catalogue-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; align-items: center; }
+  }
+
+  /* ─── BLOG SINGLE POST VIEW ─── */
+  .blog-single { display: none; }
+  .blog-single.open { display: block; }
+  .blog-list-view.hidden { display: none; }
+
+  .post-full-title {
+    font-size: clamp(28px, 4.5vw, 52px);
+    color: var(--blue);
+    font-weight: 400;
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .post-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--grey);
+    letter-spacing: 0.08em;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .post-meta span { display: flex; align-items: center; gap: 6px; }
+
+  .post-body { max-width: 720px; }
+  .post-body p { font-size: 16px; color: #3a3a3a; line-height: 1.9; margin-bottom: 1.5rem; }
+
+  .post-pullquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-style: italic;
+    color: var(--blue);
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    margin: 2.5rem 0;
+    line-height: 1.5;
+  }
+
+  .back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    cursor: pointer;
+    margin-bottom: 2.5rem;
+    transition: color 0.2s;
+    border: none;
+    background: none;
+    padding: 0;
+    font-family: 'Jost', sans-serif;
+  }
+  .back-btn:hover { color: var(--blue); }
+
+  /* Filter tabs */
+  .filter-tabs { display: flex; gap: 4px; margin-bottom: 2.5rem; }
+  .filter-tab {
+    padding: 9px 22px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grey);
+    border: 1px solid var(--grey-lt);
+    background: transparent;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    transition: all 0.2s;
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--blue);
+    color: var(--white);
+    border-color: var(--blue);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav>
+  <div class="nav-inner">
+    <a class="nav-logo" href="#" onclick="showPage('home')">
+      Meridian <span>South</span> Trade
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="active" id="nav-home">Home</a></li>
+      <li><a href="#" onclick="showPage('about')" id="nav-about">About</a></li>
+      <li><a href="#" onclick="showPage('catalogue')" id="nav-catalogue">Catalogue</a></li>
+      <li><a href="#" onclick="showPage('blog')" id="nav-blog">Blog</a></li>
+      <li><a href="#" onclick="showPage('careers')" id="nav-careers">Careers</a></li>
+      <li><a href="#" onclick="showPage('contact')" id="nav-contact">Contact</a></li>
+    </ul>
+    <div class="nav-toggle" id="navToggle" onclick="toggleNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg">
+      <svg viewBox="0 0 1400 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Globe lines -->
+        <ellipse cx="700" cy="400" rx="340" ry="340" fill="none" stroke="#1A2F4E" stroke-width="0.8"/>
+        <ellipse cx="700" cy="400" rx="340" ry="120" fill="none" stroke="#1A2F4E" stroke-width="0.8"/>
+        <ellipse cx="700" cy="400" rx="200" ry="340" fill="none" stroke="#1A2F4E" stroke-width="0.8"/>
+        <ellipse cx="700" cy="400" rx="80" ry="340" fill="none" stroke="#1A2F4E" stroke-width="0.8"/>
+        <line x1="360" y1="400" x2="1040" y2="400" stroke="#1A2F4E" stroke-width="0.8"/>
+        <line x1="380" y1="280" x2="1020" y2="280" stroke="#1A2F4E" stroke-width="0.5"/>
+        <line x1="380" y1="520" x2="1020" y2="520" stroke="#1A2F4E" stroke-width="0.5"/>
+        <line x1="440" y1="180" x2="960" y2="180" stroke="#1A2F4E" stroke-width="0.4"/>
+        <line x1="440" y1="620" x2="960" y2="620" stroke="#1A2F4E" stroke-width="0.4"/>
+        <!-- Trade route arcs -->
+        <path d="M 200,600 Q 500,100 1200,300" fill="none" stroke="#B8975A" stroke-width="0.8" stroke-dasharray="4,6"/>
+        <path d="M 100,300 Q 600,500 1300,200" fill="none" stroke="#B8975A" stroke-width="0.6" stroke-dasharray="3,8"/>
+        <!-- Dots -->
+        <circle cx="200" cy="600" r="4" fill="#B8975A" opacity="0.6"/>
+        <circle cx="1200" cy="300" r="4" fill="#B8975A" opacity="0.6"/>
+        <circle cx="100" cy="300" r="3" fill="#1A2F4E" opacity="0.5"/>
+        <circle cx="1300" cy="200" r="3" fill="#1A2F4E" opacity="0.5"/>
+        <circle cx="700" cy="400" r="5" fill="#B8975A" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Export Matchmaking &amp; Global Trade</p>
+      <h1>Meridian South Trade</h1>
+      <p class="hero-tagline">Precision Trade &amp; Strategic Sourcing</p>
+      <div class="hero-rule"></div>
+      <p>Bridging local enterprises with global markets through intelligent export matchmaking, strategic sourcing, and trusted international trade partnerships.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#" onclick="showPage('catalogue')">Explore Our Work</a>
+        <a class="btn btn-outline" href="#" onclick="showPage('contact')">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT TEASER -->
+  <section class="section">
+    <div class="container">
+      <div class="about-teaser reveal">
+        <div class="about-text">
+          <span class="label">Who We Are</span>
+          <h2>Connecting Local Potential to Global Opportunity</h2>
+          <div class="rule rule-gold"></div>
+          <p>Meridian South Trade is an export matchmaking company that serves as a strategic bridge between local producers, manufacturers, and suppliers and verified international buyers and trade partners worldwide.</p>
+          <p>We specialise in identifying, curating, and connecting high-quality local businesses with the right global opportunities — eliminating trade barriers, navigating regulatory complexities, and facilitating meaningful, long-term commercial relationships.</p>
+          <p>From sourcing and logistics coordination to trade documentation and buyer negotiations, we offer end-to-end support for businesses ready to take their products to the world stage.</p>
+          <a class="text-link" onclick="showPage('about')">Learn More &rarr;</a>
+        </div>
+        <div class="about-teaser-visual">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Network graphic -->
+            <circle cx="200" cy="200" r="160" fill="none" stroke="#C8CAD0" stroke-width="1"/>
+            <circle cx="200" cy="200" r="100" fill="none" stroke="#C8CAD0" stroke-width="0.8"/>
+            <circle cx="200" cy="200" r="40" fill="none" stroke="#B8975A" stroke-width="1.5"/>
+            <!-- Nodes -->
+            <circle cx="200" cy="40" r="7" fill="#1A2F4E"/>
+            <circle cx="360" cy="200" r="7" fill="#1A2F4E"/>
+            <circle cx="200" cy="360" r="7" fill="#1A2F4E"/>
+            <circle cx="40" cy="200" r="7" fill="#1A2F4E"/>
+            <circle cx="313" cy="87" r="5" fill="#B8975A"/>
+            <circle cx="313" cy="313" r="5" fill="#B8975A"/>
+            <circle cx="87" cy="313" r="5" fill="#B8975A"/>
+            <circle cx="87" cy="87" r="5" fill="#B8975A"/>
+            <!-- Center -->
+            <circle cx="200" cy="200" r="10" fill="#1A2F4E"/>
+            <!-- Connecting lines -->
+            <line x1="200" y1="200" x2="200" y2="40" stroke="#1A2F4E" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="360" y2="200" stroke="#1A2F4E" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="200" y2="360" stroke="#1A2F4E" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="40" y2="200" stroke="#1A2F4E" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="313" y2="87" stroke="#B8975A" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="313" y2="313" stroke="#B8975A" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="87" y2="313" stroke="#B8975A" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <line x1="200" y1="200" x2="87" y2="87" stroke="#B8975A" stroke-width="0.8" stroke-dasharray="3,4"/>
+            <!-- Arc between nodes -->
+            <path d="M 200,40 A 230,230 0 0,1 360,200" fill="none" stroke="#C8CAD0" stroke-width="0.8"/>
+            <path d="M 40,200 A 230,230 0 0,1 200,360" fill="none" stroke="#C8CAD0" stroke-width="0.8"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT SHOWCASE -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header center reveal">
+        <span class="label">Client Showcase</span>
+        <h2>Featuring Our Partners &amp; Trade Milestones</h2>
+        <div class="rule rule-gold rule-center"></div>
+        <p style="color:var(--grey);font-size:14px;">Featuring our partners, projects, and trade milestones</p>
+      </div>
+      <div class="catalogue-grid reveal">
+        <!-- Card 1 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Agriculture</span>
+          </div>
+        </div>
+        <!-- Card 2 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Manufacturing</span>
+          </div>
+        </div>
+        <!-- Card 3 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Textiles</span>
+          </div>
+        </div>
+        <!-- Card 4 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Speciality Goods</span>
+          </div>
+        </div>
+        <!-- Card 5 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Food &amp; Beverage</span>
+          </div>
+        </div>
+        <!-- Card 6 -->
+        <div class="media-card">
+          <div class="media-placeholder">
+            <svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+            <span>Upload Photo / Video</span>
+          </div>
+          <div class="media-info">
+            <h4>Client Name / Project</h4>
+            <p>Short description of the project or client feature</p>
+            <span class="media-tag">Handicrafts</span>
+          </div>
+        </div>
+      </div>
+      <p class="catalogue-note reveal"><em>Content updated regularly. Contact us to feature your business.</em></p>
+    </div>
+  </section>
+
+  <!-- FOUNDER'S NOTE -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">A Note From Our Founder</span>
+      </div>
+      <div class="founders-note reveal">
+        <div class="founder-photo-block">
+          <div class="founder-photo">
+            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span>Founder's Photo</span>
+          </div>
+          <p class="founder-name">[Founder Name]</p>
+          <p class="founder-title">Founder &amp; Managing Director<br>Meridian South Trade</p>
+        </div>
+        <div class="founders-body">
+          <blockquote class="founders-quote">
+            "Trade is not merely commerce — it is a language of trust, opportunity, and shared growth."
+          </blockquote>
+          <p>Meridian South Trade was founded on a simple but powerful belief: that local excellence deserves a global stage. Too many talented producers and manufacturers remain invisible to the international market, not because of the quality of their work, but because of the gap between them and the right buyers.</p>
+          <p>Our mission is to close that gap. Through deep trade expertise, trusted networks, and hands-on matchmaking, we have helped businesses across sectors — from agriculture to manufacturing to speciality goods — find their footing in international markets.</p>
+          <p>We are more than a trade agency. We are a growth partner for businesses ready to think beyond borders.</p>
+          <div class="signature">[Founder Name]</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Meridian South Trade</h3>
+          <span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span>
+          <p>Bridging local enterprises with global markets through intelligent export matchmaking and trusted trade partnerships.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('catalogue')">Catalogue</a></li>
+            <li><a onclick="showPage('blog')">Blog</a></li>
+            <li><a onclick="showPage('careers')">Careers</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="264f484049664b43544f424f4748554953524e52544742430845494b">[email&#160;protected]</a></p>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            <p>[+XX XXX XXX XXXX]</p>
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <p>[Company Address]</p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Meridian South Trade. All rights reserved.</p>
+        <p><a href="#">meridiansouthtrade.com</a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════════════════ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Home <span>&mdash;</span> About</div>
+    <h1>About Us</h1>
+    <p>Our story, mission, and the values that drive us forward.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Our Story</span>
+        <h2>Built on Belief in Local Potential</h2>
+        <div class="rule rule-gold"></div>
+      </div>
+      <div style="max-width:760px;" class="reveal">
+        <p style="font-size:16px;color:var(--grey);line-height:1.9;margin-bottom:1.4rem;">Meridian South Trade emerged from a fundamental conviction — that local excellence should never be confined by geography. Founded by trade professionals with deep experience in international commerce, the company set out to become the most trusted bridge between local suppliers and the global marketplace.</p>
+        <p style="font-size:16px;color:var(--grey);line-height:1.9;margin-bottom:1.4rem;">We began with a single mission: to eliminate the information asymmetry and logistical complexity that prevents capable local businesses from accessing international buyers. Over time, our network has grown to span multiple continents, diverse industry verticals, and hundreds of successful trade partnerships.</p>
+        <p style="font-size:16px;color:var(--grey);line-height:1.9;">Today, Meridian South Trade operates as a full-service export matchmaking and strategic sourcing firm — offering everything from buyer identification and trade documentation to regulatory navigation and negotiation support.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Our Direction</span>
+        <h2>Mission &amp; Vision</h2>
+        <div class="rule rule-gold"></div>
+      </div>
+      <div class="mission-vision reveal">
+        <div class="mv-card">
+          <span class="label">Our Mission</span>
+          <h3>What We Do Every Day</h3>
+          <div class="rule"></div>
+          <p>To empower local businesses through global trade access, strategic matchmaking, and end-to-end export support — turning local capability into international opportunity.</p>
+        </div>
+        <div class="mv-card">
+          <span class="label">Our Vision</span>
+          <h3>Where We Are Headed</h3>
+          <div class="rule"></div>
+          <p>A world where geography is no barrier to commerce and every local producer — regardless of size or location — has a clear, supported path to global markets.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">Services</span>
+        <h2>What We Do</h2>
+        <div class="rule rule-gold"></div>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-tile">
+          <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <h3>Export Matchmaking</h3>
+          <div class="rule"></div>
+          <p>We identify the right international buyers and partners for your product — curating verified leads, facilitating introductions, and managing the relationship from first contact to closed deal.</p>
+        </div>
+        <div class="service-tile">
+          <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <h3>Strategic Sourcing</h3>
+          <div class="rule"></div>
+          <p>For international buyers seeking quality local suppliers, we provide comprehensive sourcing solutions — vetting suppliers, negotiating terms, and ensuring standards compliance across every stage.</p>
+        </div>
+        <div class="service-tile">
+          <svg class="service-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          <h3>Trade Advisory &amp; Documentation</h3>
+          <div class="rule"></div>
+          <p>Navigating export regulations, documentation, and compliance requirements can be complex. Our team provides end-to-end advisory support so nothing slows your trade journey down.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="label">What Guides Us</span>
+        <h2>Our Values</h2>
+        <div class="rule rule-gold"></div>
+      </div>
+      <div class="values-row reveal">
+        <div class="value-tag">Integrity</div>
+        <div class="value-tag">Precision</div>
+        <div class="value-tag">Partnership</div>
+        <div class="value-tag">Impact</div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:40px;margin-top:3rem;" class="reveal">
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--blue);margin-bottom:0.6rem;">Integrity</h4>
+          <p style="font-size:14px;color:var(--grey);line-height:1.8;">We do what we say. Every introduction we make, every deal we facilitate is backed by due diligence, transparency, and a commitment to honest dealing.</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--blue);margin-bottom:0.6rem;">Precision</h4>
+          <p style="font-size:14px;color:var(--grey);line-height:1.8;">Trade is an exact discipline. We approach every matchmaking engagement with careful research, precise communication, and attention to the details that make deals succeed.</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--blue);margin-bottom:0.6rem;">Partnership</h4>
+          <p style="font-size:14px;color:var(--grey);line-height:1.8;">We are not a transactional agency. We build long-term relationships with every client, understanding their business deeply and growing alongside them.</p>
+        </div>
+        <div>
+          <h4 style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--blue);margin-bottom:0.6rem;">Impact</h4>
+          <p style="font-size:14px;color:var(--grey);line-height:1.8;">Trade done well creates real economic benefit — for businesses, communities, and countries. We measure our success by the tangible impact we create for our clients.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>Meridian South Trade</h3>
+          <span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span>
+          <p>Bridging local enterprises with global markets through intelligent export matchmaking and trusted trade partnerships.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a onclick="showPage('home')">Home</a></li>
+            <li><a onclick="showPage('about')">About</a></li>
+            <li><a onclick="showPage('catalogue')">Catalogue</a></li>
+            <li><a onclick="showPage('blog')">Blog</a></li>
+            <li><a onclick="showPage('careers')">Careers</a></li>
+            <li><a onclick="showPage('contact')">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dbb2b5bdb49bb6bea9b2bfb2bab5a8b4aeafb3afa9babfbef5b8b4b6">[email&#160;protected]</a></p></div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Meridian South Trade. All rights reserved.</p>
+        <p><a href="#">meridiansouthtrade.com</a></p>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CATALOGUE
+════════════════════════════════════════════ -->
+<div class="page" id="page-catalogue">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Home <span>&mdash;</span> Catalogue</div>
+    <h1>Client Showcase &amp; Catalogue</h1>
+    <p>Browse our growing catalogue of client features and trade milestones.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <p style="font-size:15px;color:var(--grey);max-width:680px;margin-bottom:3rem;" class="reveal">Browse our growing catalogue of client features, export success stories, and trade milestones. Videos and photos are updated regularly. Each entry represents a real trade relationship facilitated by our team.</p>
+
+      <div class="filter-tabs reveal">
+        <button class="filter-tab active">All</button>
+        <button class="filter-tab">Photos</button>
+        <button class="filter-tab">Videos</button>
+        <button class="filter-tab">Case Studies</button>
+      </div>
+
+      <div class="catalogue-grid reveal">
+        <!-- 9 cards -->
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Agriculture</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Upload Video</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Manufacturing</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Textiles</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Speciality Goods</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Upload Video</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Food &amp; Beverage</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Handicrafts</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Chemicals</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg><span>Upload Video</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Engineering</span></div></div>
+        <div class="media-card"><div class="media-placeholder"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="14" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Upload Photo</span></div><div class="media-info"><h4>Client Name / Project</h4><p>Description of this client or trade milestone</p><span class="media-tag">Pharmaceuticals</span></div></div>
+      </div>
+
+      <div style="text-align:center;margin-top:3.5rem;" class="reveal">
+        <a class="btn btn-primary" href="#" onclick="showPage('contact')">Request to be Featured</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3>Meridian South Trade</h3><span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span><p>Bridging local enterprises with global markets.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('catalogue')">Catalogue</a></li><li><a onclick="showPage('blog')">Blog</a></li><li><a onclick="showPage('careers')">Careers</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a1c8cfc7cee1ccc4d3c8c5c8c0cfd2ced4d5c9d5d3c0c5c48fc2cecc">[email&#160;protected]</a></p></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Meridian South Trade. All rights reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: BLOG
+════════════════════════════════════════════ -->
+<div class="page" id="page-blog">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Home <span>&mdash;</span> Blog</div>
+    <h1>The Founder's Journal</h1>
+    <p>Insights on trade, global markets, and building bridges across borders.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+
+      <!-- Blog List View -->
+      <div class="blog-list-view" id="blogList">
+        <div class="blog-layout">
+          <div>
+            <!-- Post 1 -->
+            <div class="blog-post-card reveal">
+              <span class="post-date">12 March 2025</span>
+              <h2 onclick="openPost(0)">Why Local Businesses Must Think Global in 2025</h2>
+              <div class="post-tags">
+                <span class="post-tag">Global Markets</span>
+                <span class="post-tag">Export Strategy</span>
+                <span class="post-tag">2025 Outlook</span>
+              </div>
+              <p>The rules of commerce have fundamentally shifted. For decades, going global was the domain of large corporations with deep pockets and established networks. Today, the barriers have never been lower — and the cost of staying local has never been higher. In this post, I explore why 2025 represents a critical inflection point for local businesses considering international expansion.</p>
+              <a class="text-link" onclick="openPost(0)">Read More &rarr;</a>
+            </div>
+            <!-- Post 2 -->
+            <div class="blog-post-card reveal">
+              <span class="post-date">28 January 2025</span>
+              <h2 onclick="openPost(1)">The Art of Trade Matchmaking: More Than Just Connections</h2>
+              <div class="post-tags">
+                <span class="post-tag">Matchmaking</span>
+                <span class="post-tag">Trade Relations</span>
+                <span class="post-tag">Partnerships</span>
+              </div>
+              <p>When people hear "matchmaking," they often think of introductions — a handshake, a referral, a warm email. But real trade matchmaking is something far more deliberate. It is a discipline built on deep market intelligence, precise buyer profiling, and the patience to build relationships that survive the inevitable friction of international commerce.</p>
+              <a class="text-link" onclick="openPost(1)">Read More &rarr;</a>
+            </div>
+            <!-- Post 3 -->
+            <div class="blog-post-card reveal">
+              <span class="post-date">5 December 2024</span>
+              <h2 onclick="openPost(2)">Navigating Export Documentation: A Practical Primer</h2>
+              <div class="post-tags">
+                <span class="post-tag">Documentation</span>
+                <span class="post-tag">Export Compliance</span>
+                <span class="post-tag">How-To</span>
+              </div>
+              <p>One of the most common obstacles I hear from local businesses entering international trade is not a lack of product quality or pricing competitiveness — it is the sheer complexity of export documentation. In this primer, I walk through the core documents every exporter needs to understand, and how to avoid the most common costly mistakes.</p>
+              <a class="text-link" onclick="openPost(2)">Read More &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <div class="blog-sidebar">
+            <div class="sidebar-card reveal">
+              <h4>About the Author</h4>
+              <div class="sidebar-author">
+                <div class="sidebar-author-photo">
+                  <svg width="28" height="28" fill="none" stroke="#C8CAD0" stroke-width="1" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+                </div>
+                <div class="sidebar-author-info">
+                  <h5>[Founder Name]</h5>
+                  <p>Founder &amp; MD, Meridian South Trade. Writing on trade, export strategy, and global markets.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal">
+              <h4>Topics</h4>
+              <div class="topic-tags">
+                <span class="topic-tag">Export Strategy</span>
+                <span class="topic-tag">Global Markets</span>
+                <span class="topic-tag">Trade Policy</span>
+                <span class="topic-tag">Matchmaking</span>
+                <span class="topic-tag">Documentation</span>
+                <span class="topic-tag">Sourcing</span>
+                <span class="topic-tag">South-South Trade</span>
+                <span class="topic-tag">SMEs</span>
+              </div>
+            </div>
+
+            <div class="sidebar-card reveal">
+              <h4>Subscribe</h4>
+              <p style="font-size:13px;color:var(--grey);margin-bottom:14px;line-height:1.6;">Get new posts delivered to your inbox.</p>
+              <input class="subscribe-input" type="email" placeholder="your@email.com">
+              <button class="btn btn-primary" style="width:100%;padding:11px;">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Single Post View -->
+      <div class="blog-single" id="blogSingle">
+        <button class="back-btn" onclick="closePost()">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Back to Journal
+        </button>
+        <div id="postContent"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3>Meridian South Trade</h3><span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span><p>Bridging local enterprises with global markets.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('catalogue')">Catalogue</a></li><li><a onclick="showPage('blog')">Blog</a></li><li><a onclick="showPage('careers')">Careers</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="e28b8c848da28f87908b868b838c918d97968a9690838687cc818d8f">[email&#160;protected]</a></p></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Meridian South Trade. All rights reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CAREERS
+════════════════════════════════════════════ -->
+<div class="page" id="page-careers">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Home <span>&mdash;</span> Careers</div>
+    <h1>Careers</h1>
+    <p>Join a team that believes trade can transform communities.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div style="max-width:680px;margin:0 auto 5rem;text-align:center;" class="reveal">
+        <span class="label" style="text-align:center;display:block;">Join Us</span>
+        <h2 style="font-size:clamp(28px,3.5vw,42px);color:var(--blue);margin-bottom:1.2rem;">Work That Matters on a Global Stage</h2>
+        <div class="rule rule-gold rule-center"></div>
+        <p style="font-size:15px;color:var(--grey);line-height:1.85;">We are always looking for driven, globally-minded professionals to join our team. If you believe in the power of trade to transform communities, we want to hear from you.</p>
+      </div>
+
+      <div class="section-header reveal">
+        <span class="label">Why Work With Us</span>
+        <h2>What Makes Meridian Different</h2>
+        <div class="rule rule-gold"></div>
+      </div>
+
+      <div class="why-grid reveal">
+        <div class="why-card">
+          <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg>
+          <div>
+            <h3>Global Exposure</h3>
+            <p>Work on real international trade deals and gain exposure to global markets across multiple industries and geographies. Every project is a window into a different world.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          <div>
+            <h3>Growth-Focused Culture</h3>
+            <p>We invest in our people. Expect mentorship, real learning opportunities, and the room to grow into roles that match your ambition. We hire for potential, not just pedigree.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+          <div>
+            <h3>Collaborative Team</h3>
+            <p>A small, high-impact team where every voice matters and ideas are welcomed. We debate, build, and decide together — no bureaucracy, no silos.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <svg class="why-icon" fill="none" stroke="currentColor" stroke-width="1.2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <div>
+            <h3>Meaningful Work</h3>
+            <p>Help local businesses reach the world. The work we do creates real economic impact — for our clients, their families, and the communities they operate in.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt">
+    <div class="container">
+      <div style="max-width:700px;" class="reveal">
+        <span class="label">Our Hiring Philosophy</span>
+        <h2 style="color:var(--blue);margin-bottom:1rem;">We Hire for Curiosity &amp; Character</h2>
+        <div class="rule rule-gold"></div>
+        <p style="font-size:15px;color:var(--grey);line-height:1.85;">We hire for curiosity, integrity, and a global mindset. Formal trade experience is valued but not always required — we believe in potential as much as pedigree. What we look for, above all, is a genuine interest in how the world trades, and a willingness to work hard on behalf of clients who are counting on us.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="open-application reveal">
+        <span class="label" style="display:block;text-align:center;">Open Application</span>
+        <h3>Don't See a Specific Role? We'd Still Love to Hear From You.</h3>
+        <p>Send us your CV and a brief note about what you bring to the table. We review all applications and keep strong profiles on file for future opportunities as the team grows.</p>
+        <a class="btn btn-primary" href="/cdn-cgi/l/email-protection#5734362532322524173a32253e333e3639243822233f23253633327934383a">Send Your CV</a>
+        <small>Or email us directly at <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="7211130017170001321f17001b161b131c011d07061a06001316175c111d1f">[email&#160;protected]</a></small>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3>Meridian South Trade</h3><span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span><p>Bridging local enterprises with global markets.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('catalogue')">Catalogue</a></li><li><a onclick="showPage('blog')">Blog</a></li><li><a onclick="showPage('careers')">Careers</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="bcdfddced9d9cecffcd1d9ced5d8d5ddd2cfd3c9c8d4c8ceddd8d992dfd3d1">[email&#160;protected]</a></p></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Meridian South Trade. All rights reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     PAGE: CONTACT
+════════════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <div class="page-hero-breadcrumb">Home <span>&mdash;</span> Contact</div>
+    <h1>Get In Touch</h1>
+    <p>We'd love to hear from you. Let's start a conversation.</p>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout reveal">
+        <div>
+          <span class="label">Our Details</span>
+          <h2 style="font-size:clamp(24px,3vw,36px);color:var(--blue);margin-bottom:2.5rem;font-weight:400;">Let's Build Something Together</h2>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Address</h4>
+              <p>[Company Address]</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4a23242c250a272f38232e232b2439253f3e223e382b2e2f64292527">[email&#160;protected]</a></p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81 19.79 19.79 0 01.01 1.18 2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 14.92z"/></svg>
+            </div>
+            <div>
+              <h4>Phone</h4>
+              <p>[+XX XXX XXX XXXX]</p>
+            </div>
+          </div>
+
+          <div class="contact-detail">
+            <div class="contact-detail-icon">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>Business Hours</h4>
+              <p>Monday – Friday, 9:00 AM – 6:00 PM</p>
+            </div>
+          </div>
+
+          <div class="social-links">
+            <a class="social-link" href="#" title="LinkedIn">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="social-link" href="#" title="Instagram">
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <span class="label">Send a Message</span>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="Your full name">
+            </div>
+            <div class="form-group">
+              <label>Company Name</label>
+              <input type="text" placeholder="Your company">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Country</label>
+              <input type="text" placeholder="Your country">
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" placeholder="your@email.com">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" placeholder="How can we help?">
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea rows="5" placeholder="Tell us about your trade needs or inquiry..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="width:100%;padding:14px;">Send Message</button>
+        </div>
+      </div>
+
+      <div class="map-placeholder reveal">
+        <svg width="32" height="32" fill="none" stroke="#C8CAD0" stroke-width="1" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <p>Map will appear here</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand"><h3>Meridian South Trade</h3><span class="footer-tagline">Precision Trade &amp; Strategic Sourcing</span><p>Bridging local enterprises with global markets.</p></div>
+        <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a onclick="showPage('home')">Home</a></li><li><a onclick="showPage('about')">About</a></li><li><a onclick="showPage('catalogue')">Catalogue</a></li><li><a onclick="showPage('blog')">Blog</a></li><li><a onclick="showPage('careers')">Careers</a></li><li><a onclick="showPage('contact')">Contact</a></li></ul></div>
+        <div class="footer-col"><h4>Contact</h4><div class="footer-contact-item"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ec85828a83ac81899e8588858d829f83999884989e8d8889c28f8381">[email&#160;protected]</a></p></div></div>
+      </div>
+      <div class="footer-bottom"><p>&copy; 2025 Meridian South Trade. All rights reserved.</p></div>
+    </div>
+  </footer>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════ -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const pages = ['home','about','catalogue','blog','careers','contact'];
+
+function showPage(name) {
+  pages.forEach(p => {
+    document.getElementById('page-'+p).classList.remove('active');
+    const navEl = document.getElementById('nav-'+p);
+    if (navEl) navEl.classList.remove('active');
+  });
+  document.getElementById('page-'+name).classList.add('active');
+  const activeNav = document.getElementById('nav-'+name);
+  if (activeNav) activeNav.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('navLinks').classList.remove('open');
+  setTimeout(initReveal, 100);
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+// Scroll reveal
+function initReveal() {
+  const els = document.querySelectorAll('.page.active .reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+
+// Blog posts data
+const posts = [
+  {
+    date: '12 March 2025',
+    readTime: '6 min read',
+    title: 'Why Local Businesses Must Think Global in 2025',
+    tags: ['Global Markets', 'Export Strategy', '2025 Outlook'],
+    body: `
+      <p>The rules of commerce have fundamentally shifted. For decades, going global was the domain of large corporations with deep pockets and established networks. Today, the barriers have never been lower — and the cost of staying local has never been higher.</p>
+      <p>Digital trade infrastructure, logistics democratisation, and the rise of global B2B platforms have created a landscape where a manufacturer in Tamil Nadu can reach a buyer in Rotterdam as easily as one in Chennai. The question is no longer whether to go global. It is how quickly and how strategically.</p>
+      <blockquote class="post-pullquote">"The question is no longer whether to go global. It is how quickly and how strategically."</blockquote>
+      <p>In our work at Meridian South Trade, we see this every week. Businesses with exceptional products that have been selling locally for decades are suddenly discovering that their real market is elsewhere. A spice manufacturer with generations of quality behind them. A textile producer whose craftsmanship outpaces anything available internationally at the price point. A pharmaceutical ingredient supplier with certifications that open doors across three continents.</p>
+      <p>What holds them back is rarely the product. It is the knowledge gap — knowing who to talk to, how to navigate trade compliance, how to price in foreign currencies, how to build trust with buyers who have never met you face-to-face. These are solvable problems. And 2025 is the year to solve them.</p>
+      <p>If you are a local business with a product that has proven demand at home, I would encourage you to ask one simple question: is there any reason this product would not sell in ten other countries? If the honest answer is no, then the next question is simply when — and who will help you get there.</p>
+    `
+  },
+  {
+    date: '28 January 2025',
+    readTime: '8 min read',
+    title: 'The Art of Trade Matchmaking: More Than Just Connections',
+    tags: ['Matchmaking', 'Trade Relations', 'Partnerships'],
+    body: `
+      <p>When people hear "matchmaking," they often think of introductions — a handshake, a referral, a warm email. But real trade matchmaking is something far more deliberate. It is a discipline built on deep market intelligence, precise buyer profiling, and the patience to build relationships that survive the inevitable friction of international commerce.</p>
+      <p>In the years I have spent in this field, the most common mistake I see is the spray-and-pray approach to international business development. A company acquires a list of potential buyers, sends the same pitch to all of them, and waits. The result is near-universal silence, followed by the conclusion that "international trade is too difficult."</p>
+      <blockquote class="post-pullquote">"A bad introduction wastes time. A good one creates the foundation for a ten-year commercial relationship."</blockquote>
+      <p>Good matchmaking begins with understanding the seller as deeply as any buyer would need to. What is genuinely differentiating about this product? What does the cost structure look like at scale? What are the realistic lead times and quality consistency levels? Where in the world is there a structural demand for exactly this specification — not just generically, but at this price, at this volume, with this type of supplier relationship?</p>
+      <p>Only once those questions are answered does outreach begin. And when it does, it is not a mass email. It is a curated, researched approach to three, five, or ten buyers who have been identified as high-probability matches — people or organisations that have bought similar products before, are actively looking to diversify supply chains, and are operating in markets where your product has a defensible position.</p>
+      <p>A bad introduction wastes time. A good one creates the foundation for a ten-year commercial relationship. The investment in getting this right is always worth it.</p>
+    `
+  },
+  {
+    date: '5 December 2024',
+    readTime: '10 min read',
+    title: 'Navigating Export Documentation: A Practical Primer',
+    tags: ['Documentation', 'Export Compliance', 'How-To'],
+    body: `
+      <p>One of the most common obstacles I hear from local businesses entering international trade is not a lack of product quality or pricing competitiveness — it is the sheer complexity of export documentation. I have seen deals fall apart at the final stage because of a missing certificate, an incorrectly completed customs form, or an invoice that did not meet the importing country's requirements.</p>
+      <p>This primer is not exhaustive — entire books have been written on export compliance. But it covers the core documents every exporter should understand before they enter their first international transaction.</p>
+      <blockquote class="post-pullquote">"Documentation is not bureaucracy. It is the language of international trust."</blockquote>
+      <p><strong style="font-weight:500;color:var(--blue);">The Commercial Invoice.</strong> This is the foundation document of any export transaction. It must accurately describe the goods, state the correct value, identify the parties, and align with the terms of the underlying purchase order. Any discrepancy between the invoice and the actual shipment creates customs delays at best, and confiscation at worst.</p>
+      <p><strong style="font-weight:500;color:var(--blue);">The Certificate of Origin.</strong> Many countries have preferential trade agreements that reduce or eliminate import duties — but only if the exporter can prove the goods were made in the originating country. Understanding which certificates are accepted under which trade agreements is something every exporter needs to master early.</p>
+      <p><strong style="font-weight:500;color:var(--blue);">The Packing List.</strong> Often underestimated, the packing list is the document that customs authorities use to verify the physical shipment against the invoice. Any discrepancy here causes delays that can cost far more than the duty savings you were targeting.</p>
+      <p>Documentation is not bureaucracy. It is the language of international trust. Buyers who have been burned by documentation errors in the past will check every line. Exporters who get this right consistently build reputations that open doors. Those who do not find themselves removed from consideration after a single expensive mistake.</p>
+    `
+  }
+];
+
+function openPost(index) {
+  const post = posts[index];
+  document.getElementById('blogList').classList.add('hidden');
+  document.getElementById('blogSingle').classList.add('open');
+
+  const tagsHTML = post.tags.map(t => `<span class="post-tag">${t}</span>`).join('');
+  document.getElementById('postContent').innerHTML = `
+    <h1 class="post-full-title">${post.title}</h1>
+    <div class="post-meta">
+      <span>
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        ${post.date}
+      </span>
+      <span>
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        ${post.readTime}
+      </span>
+      <span>By [Founder Name]</span>
+    </div>
+    <div class="post-tags" style="margin-bottom:2rem;">${tagsHTML}</div>
+    <div class="rule rule-gold" style="margin-bottom:2.5rem;"></div>
+    <div class="post-body">${post.body}</div>
+    <div style="margin-top:3rem;padding-top:2.5rem;border-top:1px solid var(--grey-lt);">
+      <span class="label">About the Author</span>
+      <div style="display:flex;gap:20px;align-items:flex-start;margin-top:1rem;">
+        <div style="width:60px;height:60px;border:2px solid var(--blue);background:var(--bg-alt);display:flex;align-items:center;ju
